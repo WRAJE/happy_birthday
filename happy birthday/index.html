@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生日快乐 · 6.4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0b12;
+      --surface: rgba(255, 255, 255, 0.04);
+      --glass: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f0f0f5;
+      --muted: rgba(240, 240, 245, 0.55);
+      --accent: #7c6cf0;
+      --accent-2: #f0a06c;
+      --accent-3: #5ec4e6;
+      --glow: rgba(124, 108, 240, 0.35);
+      --radius: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── Ambient background ── */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #7c6cf0 0%, transparent 70%);
+      top: -10%; left: -10%;
+      opacity: 0.25;
+    }
+
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #f0a06c 0%, transparent 70%);
+      bottom: 10%; right: -5%;
+      opacity: 0.18;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #5ec4e6 0%, transparent 70%);
+      top: 50%; left: 40%;
+      opacity: 0.12;
+      animation-delay: -8s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    /* ── Stars ── */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(1); }
+      50%       { opacity: var(--o, 0.6); transform: scale(1.5); }
+    }
+
+    /* ── Layout ── */
+    main { position: relative; z-index: 1; }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(10, 11, 18, 0.6);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 80px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 100px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-badge span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-date {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(5rem, 18vw, 11rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      background: linear-gradient(160deg, #fff 30%, rgba(255,255,255,0.3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeUp 1s 0.4s forwards;
+      position: relative;
+    }
+
+    .hero-date .dot {
+      display: inline-block;
+      color: var(--accent-2);
+      -webkit-text-fill-color: var(--accent-2);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .hero-title {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s forwards;
+    }
+
+    .hero-title strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 1s 0.8s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #9b8ff5);
+      color: white;
+      box-shadow: 0 8px 32px var(--glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px var(--glow);
+    }
+
+    .btn-ghost {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero-portrait {
+      margin-top: 64px;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 1.2s 1s forwards;
+    }
+
+    .portrait-frame {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 0 60px var(--glow), 0 20px 60px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .portrait-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid rgba(124, 108, 240, 0.3);
+      animation: spin 8s linear infinite;
+    }
+
+    .portrait-ring::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: 50%;
+      width: 8px; height: 8px;
+      background: var(--accent-2);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--accent-2);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 1s 1.4s forwards;
+    }
+
+    .scroll-hint .arrow {
+      width: 20px; height: 20px;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      transform: rotate(45deg);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); }
+      50%       { transform: rotate(45deg) translate(4px, 4px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Section headers ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-top: 100px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 12px;
+      font-weight: 300;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Bento Gallery ── */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+      margin-bottom: 100px;
+    }
+
+    .bento-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-item:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(124,108,240,0.3);
+    }
+
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .bento-item:hover img { transform: scale(1.05); }
+
+    .bento-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .bento-item:hover .bento-overlay { opacity: 1; }
+
+    .bento-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--accent-3);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .bento-caption {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .bento-1 { grid-column: span 7; grid-row: span 2; min-height: 380px; }
+    .bento-2 { grid-column: span 5; min-height: 180px; }
+    .bento-3 { grid-column: span 5; min-height: 180px; }
+    .bento-4 { grid-column: span 4; min-height: 260px; }
+    .bento-5 { grid-column: span 8; min-height: 260px; }
+
+    /* ── Wishes ── */
+    .wishes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 100px;
+    }
+
+    .wish-card {
+      padding: 32px;
+      border-radius: var(--radius);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .wish-card:hover {
+      border-color: rgba(124, 108, 240, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .wish-emoji {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .wish-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .wish-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── Quote ── */
+    .quote-section {
+      text-align: center;
+      padding: 80px 24px 100px;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: 'Syne', sans-serif;
+      font-size: 6rem;
+      line-height: 0.5;
+      color: var(--accent);
+      opacity: 0.3;
+      margin-bottom: 24px;
+    }
+
+    .quote-text {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--text);
+    }
+
+    .quote-text em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 500;
+    }
+
+    .quote-author {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 40px 24px 60px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer strong {
+      color: var(--accent-2);
+      font-weight: 500;
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+      transform: scale(0.9);
+      transition: transform 0.3s;
+    }
+
+    .lightbox.open img { transform: scale(1); }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-close:hover { background: rgba(255,255,255,0.12); }
+
+    /* ── Confetti canvas ── */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      pointer-events: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+
+      .bento-1, .bento-2, .bento-3, .bento-4, .bento-5 {
+        grid-column: span 12;
+        min-height: 220px;
+      }
+
+      .bento-1 { min-height: 280px; }
+
+      .portrait-frame { width: 160px; height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="stars" id="stars"></div>
+  <canvas id="confetti"></canvas>
+
+  <nav>
+    <div class="nav-logo">6.4 BIRTHDAY</div>
+    <ul class="nav-links">
+      <li><a href="#gallery">回忆</a></li>
+      <li><a href="#wishes">祝福</a></li>
+      <li><a href="#quote">寄语</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-badge">
+        <span></span>
+        2026 · 专属生日纪念
+      </div>
+
+      <div class="hero-date">6<span class="dot">.</span>4</div>
+
+      <p class="hero-title">
+        祝 <strong>你</strong> 生日快乐，愿新的一岁光芒万丈
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="confettiBtn">🎉 撒花庆祝</button>
+        <a href="#gallery" class="btn btn-ghost">浏览回忆 →</a>
+      </div>
+
+      <div class="hero-portrait">
+        <div style="position:relative; display:inline-block;">
+          <div class="portrait-ring"></div>
+          <div class="portrait-frame">
+            <img src="IMG_0703.HEIC.JPG" alt="生日主角" />
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <div class="arrow"></div>
+        向下滚动
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="section-header reveal">
+        <div class="section-label">Memories</div>
+        <h2 class="section-title">那些闪光的瞬间</h2>
+        <p class="section-sub">课堂里的认真、实验室里的探索、笑容里的真诚</p>
+      </div>
+
+      <div class="bento reveal">
+        <div class="bento-item bento-1" data-src="IMG_0703.HEIC.JPG">
+          <img src="IMG_0703.HEIC.JPG" alt="数学能力训练" loading="lazy" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Smile</span>
+            <span class="bento-caption">数学能力训练，笑容满分</span>
+          </div>
+        </div>
+
+        <div class="bento-item bento-2" data-src="42E9147C-AF0E-49DA-854A-29B485F27EAA-1935-00000B4B5A51B783.jpg">
+          <img src="42E9147C-AF0E-49DA-854A-29B485F27EAA-1935-00000B4B5A51B783.jpg" alt="特写" loading="lazy" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Portrait</span>
+            <span class="bento-caption">认真思考的样子</span>
+          </div>
+        </div>
+
+        <div class="bento-item bento-3" data-src="IMG_0659.HEIC.JPG">
+          <img src="IMG_0659.HEIC.JPG" alt="课堂" loading="lazy" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Study</span>
+            <span class="bento-caption">读书都是人上人</span>
+          </div>
+        </div>
+
+        <div class="bento-item bento-4" data-src="IMG_0763.HEIC.JPG">
+          <img src="IMG_0763.HEIC.JPG" alt="专注时刻" loading="lazy" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Focus</span>
+            <span class="bento-caption">专注的星辰时刻</span>
+          </div>
+        </div>
+
+        <div class="bento-item bento-5" data-src="IMG_0334.HEIC.JPG">
+          <img src="IMG_0334.HEIC.JPG" alt="实验室" loading="lazy" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Together</span>
+            <span class="bento-caption">和朋友们一起探索</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishes -->
+    <section id="wishes">
+      <div class="section-header reveal">
+        <div class="section-label">Wishes</div>
+        <h2 class="section-title">生日祝福</h2>
+        <p class="section-sub">来自心底最真挚的祝愿</p>
+      </div>
+
+      <div class="wishes">
+        <div class="wish-card reveal">
+          <span class="wish-emoji">📚</span>
+          <h3>学业有成</h3>
+          <p>愿你每一次努力都有回报，数学能力训练只是起点，未来的路上你会走得更远。</p>
+        </div>
+        <div class="wish-card reveal" style="transition-delay: 0.1s">
+          <span class="wish-emoji">✨</span>
+          <h3>闪闪发光</h3>
+          <p>像夜空中的星辰一样，在属于自己的轨道上持续发光，温暖而坚定。</p>
+        </div>
+        <div class="wish-card reveal" style="transition-delay: 0.2s">
+          <span class="wish-emoji">🎂</span>
+          <h3>快乐每一天</h3>
+          <p>6月4日是你的专属日子，但快乐不应该只属于这一天——愿你每天都像收到生日礼物一样开心。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section id="quote" class="quote-section">
+      <div class="reveal">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">
+          今天不学习，明天变垃圾——<br />
+          但今天是你的生日，<em>今天只需要开心就好。</em>
+        </p>
+        <p class="quote-author">— 来自一位朋友的真心话</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with ♥ for <strong>6.4</strong> · 2026
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <script>
+    // Stars
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        --d: ${2 + Math.random() * 4}s;
+        --delay: ${Math.random() * 5}s;
+        --o: ${0.2 + Math.random() * 0.6};
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.bento-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.src;
+        lightbox.classList.add('open');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+    // Confetti
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animating = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const colors = ['#7c6cf0', '#f0a06c', '#5ec4e6', '#fff', '#ff6b9d', '#c8f060'];
+
+    function createParticle() {
+      return {
+        x: Math.random() * canvas.width,
+        y: -10,
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        opacity: 1,
+      };
+    }
+
+    function launchConfetti(count = 120) {
+      for (let i = 0; i < count; i++) {
+        particles.push(createParticle());
+      }
+      if (!animating) {
+        animating = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.rot += p.vrot;
+        p.opacity -= 0.006;
+        if (p.opacity <= 0) return false;
+        ctx.save();
+        ctx.globalAlpha = p.opacity;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        return true;
+      });
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        animating = false;
+      }
+    }
+
+    document.getElementById('confettiBtn').addEventListener('click', () => launchConfetti(150));
+    setTimeout(() => launchConfetti(80), 1200);
+  </script>
+</body>
+</html>
